@@ -7,28 +7,28 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     public function up(): void
-    {
-        if (!Schema::hasTable('riwayat_aset')) {
-
-            Schema::create('riwayat_aset', function (Blueprint $table) {
-                $table->id();
-
-                $table->foreignId('aset_id')->constrained()->cascadeOnDelete();
-
-                $table->string('aksi');
-                $table->string('sk_nomor')->nullable()->after('aksi');
-
-                $table->string('lokasi_lama')->nullable();
-                $table->string('lokasi_baru')->nullable();
-
-                $table->string('kondisi_lama')->nullable();
-                $table->string('kondisi_baru')->nullable();
-
-                $table->timestamps();
-            });
-
-        }
-    }
+{
+    Schema::create('riwayat_aset', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('aset_id')->constrained('asets')->onDelete('cascade');
+        
+        // Relasi ke tabel users
+        $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('set null');
+        
+        $table->string('aksi')->nullable();
+        
+        // Kolom dinamis pengganti kolom statis lama
+        $table->string('field')->nullable();
+        $table->text('nilai_lama')->nullable();
+        $table->text('nilai_baru')->nullable();
+        $table->text('keterangan')->nullable();
+        
+        // Dipertahankan untuk fitur Hapus Aset
+        $table->string('sk_nomor')->nullable(); 
+        
+        $table->timestamps();
+    });
+}
 
     public function down(): void
     {

@@ -26,8 +26,8 @@
     }
 
     .login-logo img {
-        height: 64px;
-        max-width: 260px;
+        height: 120px;
+        max-width: 100%;
         object-fit: contain;
     }
 
@@ -37,16 +37,18 @@
     }
 
     .login-title h1 {
-        font-size: 24px;
+        font-size: 26px;
         font-weight: 800;
         color: #0f172a;
         margin: 0;
+        letter-spacing: -0.02em;
     }
 
     .login-title p {
-        font-size: 14px;
+        font-size: 13px;
         color: #64748b;
-        margin-top: 8px;
+        margin-top: 6px;
+        line-height: 1.4;
     }
 
     .form-group {
@@ -155,6 +157,25 @@
     .login-button:hover {
         background: #1d4ed8;
     }
+    
+    /* CSS BARU UNTUK REGISTER */
+    .register-row {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .register-row a {
+        color: #2563eb;
+        font-weight: 700;
+        text-decoration: none;
+        margin-left: 4px;
+    }
+
+    .register-row a:hover {
+        text-decoration: underline;
+    }
 
     .login-footer {
         text-align: center;
@@ -188,7 +209,7 @@
         }
 
         .login-title h1 {
-            font-size: 21px;
+            font-size: 22px;
         }
 
         .login-row {
@@ -202,16 +223,17 @@
 
     <div class="login-card">
 
-        {{-- LOGO --}}
+        {{-- LOGO SIMANTIK --}}
         <div class="login-logo">
-            <img src="{{ asset('images/logo-kominfo.png') }}"
-                 alt="Logo Kominfo">
+            <img src="{{ asset('images/logo-simantik.png') }}"
+                 alt="Logo SIMANTIK"
+                 onerror="this.src='https://via.placeholder.com/200x60?text=SIMANTIK'">
         </div>
 
         {{-- TITLE --}}
         <div class="login-title">
-            <h1>Sistem Manajemen Aset</h1>
-            <p>Dinas Kominfo Kabupaten Wonogiri</p>
+            <h1>SIMANTIK</h1>
+            <p>Sistem Informasi Manajemen Aset<br>Teknik Informatika</p>
         </div>
 
         {{-- SESSION STATUS --}}
@@ -235,7 +257,7 @@
             {{-- EMAIL --}}
             <div class="form-group">
                 <label for="email" class="form-label">
-                    Email
+                    Email / NIM / NIP
                 </label>
 
                 <input id="email"
@@ -245,7 +267,7 @@
                        required
                        autofocus
                        autocomplete="username"
-                       placeholder="Masukkan Email"
+                       placeholder="Masukkan Email Pengguna"
                        class="form-input">
             </div>
 
@@ -326,12 +348,19 @@
             <button type="submit" class="login-button">
                 LOG IN
             </button>
+            
+            {{-- LINK REGISTER DITAMBAHKAN DI SINI --}}
+            @if (Route::has('register'))
+                <div class="register-row">
+                    Belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a>
+                </div>
+            @endif
 
         </form>
 
         {{-- FOOTER --}}
         <div class="login-footer">
-            © 2026 Dinas Kominfo Kabupaten Wonogiri
+            © 2026 SIMANTIK — Teknik Informatika
         </div>
 
     </div>

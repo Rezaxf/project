@@ -10,40 +10,39 @@ class Aset extends Model
 {
     use HasFactory, SoftDeletes;
 
+    // 🔥 INI PENYEBABNYA: Daftar kolom yang diizinkan untuk diisi harus lengkap!
     protected $fillable = [
         'nama_barang',
-        'jenis_barang',
         'kode_barang',
+        'kode_sku',
         'nup',
-        'spesifikasi',
-        'bahan',
-        'warna',
         'merk_tipe',
         'jumlah',
         'harga',
+        'spesifikasi',
         'cara_perolehan',
-        'kecamatan',
-        'desa',
+        'tanggal_perolehan',
+        'jenis_barang',
         'kondisi',
-        'latitude',
-        'longitude',
-        'kode_sku',
-        'kategori',
+        'gedung',
+        'lantai',
+        'ruangan',
+        'pj_ruangan'
     ];
 
-    /*
-    |--------------------------------------------------------------------------
-    | RELATIONSHIP
-    |--------------------------------------------------------------------------
-    */
-
-    // Satu aset punya banyak foto
+    /**
+     * Relasi ke foto aset
+     */
     public function fotos()
     {
         return $this->hasMany(AsetFoto::class);
     }
-    public function riwayat()
-{
-    return $this->hasMany(RiwayatAset::class);
-}
+
+    /**
+     * Relasi ke riwayat aset
+     */
+    public function riwayats()
+    {
+        return $this->hasMany(RiwayatAset::class);
+    }
 }

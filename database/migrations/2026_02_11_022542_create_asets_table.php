@@ -11,27 +11,28 @@ return new class extends Migration
         Schema::create('asets', function (Blueprint $table) {
             $table->id();
 
+            // Data Utama Aset
             $table->string('kode_barang');
             $table->string('nama_barang');
             $table->string('nup')->nullable();
             $table->text('spesifikasi')->nullable();
             $table->string('merk_tipe')->nullable();
             $table->integer('jumlah')->default(1);
-            $table->decimal('harga', 15, 2);
+            $table->decimal('harga', 15, 2)->default(0);
             $table->string('cara_perolehan')->nullable();
-
-            // 🔥 TAMBAHAN PENTING
+            $table->date('tanggal_perolehan')->nullable(); // 🔥 Kolom tanggal ditambahkan
             $table->string('jenis_barang')->nullable();
-            $table->string('kecamatan')->nullable();
-            $table->string('desa')->nullable();
             $table->string('kondisi')->nullable();
-
-            // 🔥 OPTIONAL (BIAR LENGKAP)
-            $table->decimal('latitude', 10, 7)->nullable();
-            $table->decimal('longitude', 10, 7)->nullable();
             $table->string('kode_sku')->nullable();
 
+            // Lokasi Kampus
+            $table->string('gedung')->default('Gedung A10');
+            $table->string('lantai')->nullable();
+            $table->string('ruangan')->nullable();
+            $table->string('pj_ruangan')->nullable();
+
             $table->timestamps();
+            $table->softDeletes(); // 🔥 Wajib untuk fitur Kotak Sampah
         });
     }
 

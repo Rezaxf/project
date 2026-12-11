@@ -19,7 +19,7 @@ use Maatwebsite\Excel\Facades\Excel;
 */
 
 Route::get('/', function () {
-    return redirect()->route('dashboard');
+    return view('welcome');
 });
 
 /*
@@ -37,6 +37,15 @@ Route::middleware(['auth'])->group(function () {
     */
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Fitur Scan QR
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/scan-qr', function () {
+    return view('scan-qr');
+    })->name('scan-qr');
 
     /*
     |--------------------------------------------------------------------------
@@ -218,6 +227,43 @@ Route::middleware(['auth'])->group(function () {
             ->with('success', 'Data Aset berhasil diimpor!');
 
     })->name('aset.import');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Download Template CSV Aset
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/template-aset-csv', function () {
+        $headers = [
+            'Content-Type'        => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="template_import_aset.csv"',
+        ];
+
+        $columns = [
+            'nama_barang', 'kode_barang', 'kode_sku', 'nup',
+            'merk_tipe', 'jumlah', 'harga', 'spesifikasi',
+            'cara_perolehan', 'tanggal_perolehan', 'jenis_barang',
+            'kondisi', 'gedung', 'lantai', 'ruangan', 'pj_ruangan',
+        ];
+
+        $contoh = [
+            'Laptop Asus ROG', 'AST-001', 'SKU-LA-001', '1',
+            'Asus ROG', '1', '15000000', 'Core i7 Gen 12',
+            'Pembelian', '01/01/2024', 'Laptop',
+            'Baik', 'Gedung A10', 'Lantai 1', 'Lab Komputasi', 'Pak Budi',
+        ];
+
+        $callback = function () use ($columns, $contoh) {
+            $handle = fopen('php://output', 'w');
+            // BOM untuk Excel agar terbaca UTF-8
+            fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
+            fputcsv($handle, $columns, ';');
+            fputcsv($handle, $contoh, ';');
+            fclose($handle);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    })->name('aset.template');
 
     /*
     |--------------------------------------------------------------------------

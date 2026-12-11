@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Sistem Manajemen Aset</title>
+    <title>SIMANTIK — Sistem Informasi Manajemen Aset Teknik Informatika</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-gray-100 min-h-screen"></body>
+<body class="bg-gray-100 min-h-screen">
 
 {{-- ================= NAVBAR DESKTOP ================= --}}
 <header class="hidden md:block bg-[#0B2A6F] shadow-md sticky top-0 z-40">
@@ -20,16 +20,17 @@
             <div class="flex items-center gap-10">
 
                 <a href="/dashboard" class="flex items-center gap-3 text-white">
-                    <img src="{{ asset('images/logo-kominfo-transparent-cropped.png') }}"
-                         alt="Logo Kominfo"
-                         class="h-10 w-auto object-contain">
+                    <img src="{{ asset('images/logo-simantik.png') }}"
+                         alt="Logo SIMANTIK"
+                         class="h-10 w-auto object-contain"
+                         onerror="this.style.display='none'">
 
                     <div>
-                        <h1 class="text-xl font-bold leading-tight">
-                            Sistem Aset
+                        <h1 class="text-xl font-extrabold leading-tight tracking-tight">
+                            SIMANTIK
                         </h1>
                         <p class="text-xs text-blue-200">
-                            Kominfo
+                            Teknik Informatika
                         </p>
                     </div>
                 </a>
@@ -75,6 +76,14 @@
             {{-- USER MENU --}}
             <div class="flex items-center gap-3 text-sm font-semibold">
 
+                {{-- TOMBOL SCAN QR DESKTOP --}}
+                <a href="/scan-qr" class="flex items-center gap-1 px-3 py-1.5 bg-white text-[#0B2A6F] rounded-md hover:bg-gray-200 transition text-sm font-bold mr-2 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                    </svg>
+                    Scan QR
+                </a>
+
                 <span class="text-white">
                     {{ Auth::user()->name ?? 'User' }}
                 </span>
@@ -90,7 +99,6 @@
 
                 <form method="POST" action="{{ route('logout') }}" class="inline">
                     @csrf
-
                     <button type="submit"
                             class="text-red-200 hover:text-white transition font-semibold">
                         Logout
@@ -114,18 +122,28 @@
         </button>
 
         <a href="/dashboard" class="flex items-center gap-2 text-white">
-            <img src="{{ asset('images/logo-kominfo-transparent-cropped.png') }}"
-                 alt="Logo Kominfo"
-                 class="h-8 w-auto object-contain">
+            <img src="{{ asset('images/logo-simantik.png') }}"
+                 alt="Logo SIMANTIK"
+                 class="h-8 w-auto object-contain"
+                 onerror="this.style.display='none'">
 
-            <span class="font-bold text-sm">
-                Sistem Aset
+            <span class="font-bold text-sm tracking-tight">
+                SIMANTIK
             </span>
         </a>
 
-        <img src="https://ui-avatars.com/api/?name={{ Auth::user()->name ?? 'User' }}"
-             class="w-8 h-8 rounded-full border border-white"
-             alt="User Avatar">
+        {{-- BUNGKUS AVATAR DAN IKON SCAN QR MOBILE --}}
+        <div class="flex items-center gap-3">
+            <a href="/scan-qr" class="p-1.5 bg-white text-[#0B2A6F] rounded-md hover:bg-gray-200 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                </svg>
+            </a>
+            
+            <img src="https://ui-avatars.com/api/?name={{ Auth::user()->name ?? 'User' }}"
+                 class="w-8 h-8 rounded-full border border-white"
+                 alt="User Avatar">
+        </div>
 
     </div>
 </header>
@@ -147,16 +165,17 @@
 
         <div class="flex justify-between items-center mb-6">
             <div class="flex items-center gap-3">
-                <img src="{{ asset('images/logo-kominfo-transparent-cropped.png') }}"
-                     alt="Logo Kominfo"
-                     class="h-9 w-auto object-contain">
+                <img src="{{ asset('images/logo-simantik.png') }}"
+                     alt="Logo SIMANTIK"
+                     class="h-9 w-auto object-contain"
+                     onerror="this.style.display='none'">
 
                 <div>
-                    <h1 class="text-lg font-bold leading-tight">
-                        Sistem Aset
+                    <h1 class="text-lg font-extrabold leading-tight tracking-tight">
+                        SIMANTIK
                     </h1>
                     <p class="text-xs text-blue-200">
-                        Kominfo
+                        Teknik Informatika
                     </p>
                 </div>
             </div>

@@ -19,6 +19,7 @@ class DashboardController extends Controller
         $asetPerbaikan = $asets->where('kondisi', 'Perbaikan')->count();
 
         // ================= TOTAL NILAI =================
+        // 🔥 Fix Typo Perhitungan Harga x Jumlah
         $totalHarga = $asets->sum(function ($item) {
             return $item->harga * ($item->jumlah ?? 1);
         });
@@ -36,20 +37,21 @@ class DashboardController extends Controller
             'Perbaikan' => $asetPerbaikan,
         ];
 
-        // ================= CHART KECAMATAN =================
-        $chartKecamatan = $asets->groupBy('kecamatan')
+    
+        $chartRuangan = $asets->groupBy('ruangan')
             ->map(function ($item) {
                 return $item->count();
             });
 
-        // ================= DATA MAP =================
-        $asetPerKecamatan = $asets->groupBy('kecamatan')
+        
+        $asetPerRuangan = $asets->groupBy('ruangan')
             ->map(function ($item, $key) {
                 return [
-                    'kecamatan' => $key,
+                    'ruangan' => $key ?? 'Belum Diisi',
                     'jumlah' => $item->count(),
                 ];
             })
+            ->sortByDesc('jumlah')
             ->values();
 
         return view('dashboard', compact(
@@ -60,8 +62,8 @@ class DashboardController extends Controller
             'totalHarga',
             'chartJenis',
             'kondisiChart',
-            'chartKecamatan',
-            'asetPerKecamatan'
+            'chartRuangan',
+            'asetPerRuangan'
         ));
     }
 }

@@ -8,8 +8,8 @@
 
                 <div class="mb-4 flex justify-center">
                     <img
-                        src="{{ asset('images/logo-kominfo.png') }}"
-                        alt="Logo Diskominfo Kabupaten Wonogiri"
+                        src="{{ asset('images/logo-simantik.png') }}"
+                        alt="Logo SIMANTIK"
                         class="w-44 h-auto object-contain">
                 </div>
 

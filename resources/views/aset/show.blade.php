@@ -1,98 +1,98 @@
 <x-admin-layout>
 
 <style>
-@media print {
-    body * {
-        visibility: hidden;
+    @media print {
+        body * {
+            visibility: hidden;
+        }
+
+        body.print-qr #printQrArea,
+        body.print-qr #printQrArea * {
+            visibility: visible;
+        }
+
+        body.print-sticker #printStickerArea,
+        body.print-sticker #printStickerArea * {
+            visibility: visible;
+        }
+
+        body.print-qr #printQrArea,
+        body.print-sticker #printStickerArea {
+            position: absolute;
+            left: 0;
+            top: 0;
+            margin: 0;
+            box-shadow: none !important;
+        }
+
+        body.print-qr #printQrArea {
+            width: 80mm;
+            padding: 8mm;
+        }
+
+        body.print-sticker #printStickerArea {
+            width: 35mm;
+            height: 35mm;
+            padding: 2mm;
+        }
+
+        .no-print {
+            display: none !important;
+        }
+
+        @page {
+            margin: 5mm;
+        }
     }
 
-    body.print-qr #printQrArea,
-    body.print-qr #printQrArea * {
-        visibility: visible;
+    .qr-box {
+        position: relative;
+        width: 180px;
+        height: 180px;
+        margin: 0 auto;
     }
 
-    body.print-sticker #printStickerArea,
-    body.print-sticker #printStickerArea * {
-        visibility: visible;
+    .qr-box svg {
+        width: 180px;
+        height: 180px;
+        display: block;
     }
 
-    body.print-qr #printQrArea,
-    body.print-sticker #printStickerArea {
+    .qr-logo {
         position: absolute;
-        left: 0;
-        top: 0;
-        margin: 0;
-        box-shadow: none !important;
+        left: 50%;
+        top: 50%;
+        width: 30px;
+        height: 30px;
+        transform: translate(-50%, -50%);
+        background: #ffffff;
+        padding: 3px;
+        border-radius: 4px;
     }
 
-    body.print-qr #printQrArea {
-        width: 80mm;
-        padding: 8mm;
+    .sticker-qr-box {
+        position: relative;
+        width: 32mm;
+        height: 32mm;
     }
 
-    body.print-sticker #printStickerArea {
-        width: 35mm;
-        height: 35mm;
-        padding: 2mm;
+    .sticker-qr-box svg {
+        width: 32mm;
+        height: 32mm;
+        display: block;
     }
 
-    .no-print {
-        display: none !important;
+    .sticker-qr-logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 6mm;
+        height: 6mm;
+        transform: translate(-50%, -50%);
+        background: #ffffff;
+        padding: 1mm;
+        border-radius: 1mm;
     }
-
-    @page {
-        margin: 5mm;
-    }
-}
-
-.qr-box {
-    position: relative;
-    width: 180px;
-    height: 180px;
-    margin: 0 auto;
-}
-
-.qr-box svg {
-    width: 180px;
-    height: 180px;
-    display: block;
-}
-
-.qr-logo {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 30px;
-    height: 30px;
-    transform: translate(-50%, -50%);
-    background: #ffffff;
-    padding: 3px;
-    border-radius: 4px;
-}
-
-.sticker-qr-box {
-    position: relative;
-    width: 32mm;
-    height: 32mm;
-}
-
-.sticker-qr-box svg {
-    width: 32mm;
-    height: 32mm;
-    display: block;
-}
-
-.sticker-qr-logo {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 6mm;
-    height: 6mm;
-    transform: translate(-50%, -50%);
-    background: #ffffff;
-    padding: 1mm;
-    border-radius: 1mm;
-}
 </style>
 
 @php
@@ -100,7 +100,8 @@
         ? route('aset.show.sku', $aset->kode_sku)
         : route('aset.show', $aset->id);
 
-    $logoQr = asset('images/logo-wonogiri.png');
+    // 🔥 LOGO DIUBAH KE SIMANTIK
+    $logoQr = asset('images/logo-simantik.png');
 @endphp
 
 <div class="py-6">
@@ -202,26 +203,7 @@
                     -
                 @endif
             </p>
-
-            <p>
-                <span class="font-semibold">Kecamatan:</span>
-                {{ $aset->kecamatan ?? '-' }}
-            </p>
-
-            <p>
-                <span class="font-semibold">Desa:</span>
-                {{ $aset->desa ?? '-' }}
-            </p>
-
-            <p>
-                <span class="font-semibold">Latitude:</span>
-                {{ $aset->latitude ?? '-' }}
-            </p>
-
-            <p>
-                <span class="font-semibold">Longitude:</span>
-                {{ $aset->longitude ?? '-' }}
-            </p>
+                
 
             @if($aset->spesifikasi)
                 <p>
@@ -254,8 +236,9 @@
                     ->errorCorrection('H')
                     ->generate($qrUrl) !!}
 
+                {{-- 🔥 ALT TEXT DIUBAH KE SIMANTIK --}}
                 <img src="{{ $logoQr }}"
-                     alt="Logo Wonogiri"
+                     alt="Logo SIMANTIK"
                      class="qr-logo">
             </div>
 
@@ -295,8 +278,9 @@
             ->errorCorrection('H')
             ->generate($qrUrl) !!}
 
+        {{-- 🔥 ALT TEXT DIUBAH KE SIMANTIK --}}
         <img src="{{ $logoQr }}"
-             alt="Logo Wonogiri"
+             alt="Logo SIMANTIK"
              class="sticker-qr-logo">
     </div>
 </div>

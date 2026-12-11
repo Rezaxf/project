@@ -119,23 +119,24 @@ function getIcon($jenis) {
 
         </select>
 
-        <select name="kecamatan"
+        {{-- FILTER RUANGAN --}}
+        <select name="ruangan"
                 class="border rounded-lg px-4 py-2 text-sm">
 
-            <option value="">Semua Kecamatan</option>
+            <option value="">Semua Ruangan</option>
 
             @foreach(
-                \App\Models\Aset::select('kecamatan')
-                    ->whereNotNull('kecamatan')
-                    ->where('kecamatan', '<>', '')
+                \App\Models\Aset::select('ruangan')
+                    ->whereNotNull('ruangan')
+                    ->where('ruangan', '<>', '')
                     ->distinct()
-                    ->orderBy('kecamatan')
-                    ->pluck('kecamatan')
-                as $kec
+                    ->orderBy('ruangan')
+                    ->pluck('ruangan')
+                as $ruang
             )
-                <option value="{{ $kec }}"
-                    {{ request('kecamatan') == $kec ? 'selected' : '' }}>
-                    {{ $kec }}
+                <option value="{{ $ruang }}"
+                    {{ request('ruangan') == $ruang ? 'selected' : '' }}>
+                    {{ $ruang }}
                 </option>
             @endforeach
 
@@ -182,7 +183,6 @@ function getIcon($jenis) {
           action="{{ route('aset.index') }}"
           class="flex items-center gap-2">
 
-        {{-- Pertahankan filter saat jumlah data diganti --}}
         @foreach(request()->except(['per_page', 'page']) as $key => $value)
             @if(is_scalar($value) && $value !== '')
                 <input type="hidden"
@@ -197,21 +197,21 @@ function getIcon($jenis) {
         </label>
 
         <select id="per_page"
-        name="per_page"
-        onchange="this.form.submit()"
-        class="border border-gray-300 rounded-lg text-sm bg-white"
-        style="width: 76px; padding: 8px 32px 8px 12px;">
+                name="per_page"
+                onchange="this.form.submit()"
+                class="border border-gray-300 rounded-lg text-sm bg-white"
+                style="width: 76px; padding: 8px 32px 8px 12px;">
 
-    @foreach([10, 15, 25, 50, 100] as $jumlah)
-        <option value="{{ $jumlah }}"
-            {{ (int) request('per_page', 15) === $jumlah
-                ? 'selected'
-                : '' }}>
-            {{ $jumlah }}
-        </option>
-    @endforeach
+            @foreach([10, 15, 25, 50, 100] as $jumlah)
+                <option value="{{ $jumlah }}"
+                    {{ (int) request('per_page', 15) === $jumlah
+                        ? 'selected'
+                        : '' }}>
+                    {{ $jumlah }}
+                </option>
+            @endforeach
 
-</select>
+        </select>
 
         <span class="text-sm text-gray-600 whitespace-nowrap">
             entries
@@ -237,7 +237,7 @@ function getIcon($jenis) {
     <th class="py-3 px-4 whitespace-nowrap">Harga</th>
     <th class="py-3 px-4 whitespace-nowrap">Tanggal Perolehan</th>
     <th class="py-3 px-4 whitespace-nowrap">Tahun Perolehan</th>
-    <th class="py-3 px-4 whitespace-nowrap">Kecamatan</th>
+    <th class="py-3 px-4 whitespace-nowrap">Ruangan / Lokasi</th>
     <th class="py-3 px-4 whitespace-nowrap">Kondisi</th>
     <th class="py-3 px-4 text-center whitespace-nowrap">Foto</th>
     <th class="py-3 px-4 text-center whitespace-nowrap">Aksi</th>
@@ -251,7 +251,7 @@ function getIcon($jenis) {
 
 <tr class="hover:bg-gray-50">
 
-    <td class="px-4 py-3">
+    <td class="px-4 py-3 font-medium text-gray-900">
         {{ $aset->nama_barang }}
     </td>
 
@@ -264,7 +264,7 @@ function getIcon($jenis) {
     </td>
 
     <td class="px-4 py-3 whitespace-nowrap">
-        <span class="px-2 py-1 bg-gray-200 rounded text-xs">
+        <span class="px-2 py-1 bg-gray-200 text-gray-700 rounded text-xs font-semibold">
             {{ $aset->jenis_barang ?? '-' }}
         </span>
     </td>
@@ -291,117 +291,88 @@ function getIcon($jenis) {
         }}
     </td>
 
+    {{-- 🔥 TAMPILAN RUANGAN, GEDUNG, LANTAI, DAN PJ YANG BENAR --}}
     <td class="px-4 py-3 whitespace-nowrap">
-        {{ $aset->kecamatan ?? '-' }}
+        <div class="font-bold text-gray-800">{{ $aset->ruangan ?? '-' }}</div>
+        <div class="text-xs text-gray-500 mt-0.5">
+            {{ $aset->gedung ?? 'Gedung A10' }} - {{ $aset->lantai ?? '-' }}
+        </div>
+        @if($aset->pj_ruangan)
+            <div class="text-[10px] text-gray-400 mt-1 uppercase font-semibold">
+                👤 PJ: {{ $aset->pj_ruangan }}
+            </div>
+        @endif
     </td>
 
     <td class="px-4 py-3 whitespace-nowrap">
-
         <span class="px-2 py-1 text-xs rounded font-bold
-            {{ $aset->kondisi == 'Baik'
-                ? 'bg-green-100 text-green-700'
-                : '' }}
-            {{ $aset->kondisi == 'Rusak'
-                ? 'bg-red-100 text-red-700'
-                : '' }}
-            {{ $aset->kondisi == 'Perbaikan'
-                ? 'bg-yellow-100 text-yellow-700'
-                : '' }}">
-
+            {{ $aset->kondisi == 'Baik' ? 'bg-green-100 text-green-700' : '' }}
+            {{ $aset->kondisi == 'Rusak' ? 'bg-red-100 text-red-700' : '' }}
+            {{ $aset->kondisi == 'Perbaikan' ? 'bg-yellow-100 text-yellow-700' : '' }}">
             {{ $aset->kondisi ?? '-' }}
-
         </span>
-
     </td>
 
     <td class="px-4 py-3 text-center">
-
         @if($aset->fotos->count())
-
-            <img src="{{ asset(
-                    'storage/' . $aset->fotos->first()->path
-                ) }}"
+            <img src="{{ asset('storage/' . $aset->fotos->first()->path) }}"
                  alt="Foto {{ $aset->nama_barang }}"
-                 class="w-10 h-10 rounded object-cover mx-auto"
+                 class="w-10 h-10 rounded object-cover mx-auto shadow-sm"
                  loading="lazy">
-
         @else
-
             <span class="text-gray-400">-</span>
-
         @endif
-
     </td>
 
     <td class="px-4 py-3 text-center whitespace-nowrap">
-
         <div class="flex justify-center gap-2">
-
             @if(request('status') === 'trash')
-
                 @if(auth()->user()->role == 'admin')
-                    <form action="{{ route('aset.restore', $aset->id) }}"
-                          method="POST">
+                    <form action="{{ route('aset.restore', $aset->id) }}" method="POST">
                         @csrf
                         <button type="submit"
-                                class="px-2 py-1 bg-green-600 hover:bg-green-700
-                                       text-white rounded text-xs">
+                                class="px-2 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-xs shadow-sm">
                             Pulihkan
                         </button>
                     </form>
 
                     <form action="{{ route('aset.force-delete', $aset->id) }}"
                           method="POST"
-                          onsubmit="return confirm(
-                              'Yakin ingin menghapus permanen aset ini? Tindakan ini tidak dapat dibatalkan!'
-                          )">
+                          onsubmit="return confirm('Yakin ingin menghapus permanen aset ini? Tindakan ini tidak dapat dibatalkan!')">
                         @csrf
                         @method('DELETE')
                         <button type="submit"
-                                class="px-2 py-1 bg-red-600 hover:bg-red-700
-                                       text-white rounded text-xs">
+                                class="px-2 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-xs shadow-sm">
                             Hapus Permanen
                         </button>
                     </form>
                 @endif
-
             @else
-
                 <a href="{{ route('aset.show', $aset->id) }}"
-                   class="px-2 py-1 bg-blue-600 hover:bg-blue-700
-                          text-white rounded text-xs">
-                    QR
+                   class="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs shadow-sm">
+                    Detail
                 </a>
 
                 @if(in_array(auth()->user()->role, ['admin','staff']))
-
-                    <a href="{{ route('aset.edit', $aset->id) }}"
-                       class="px-2 py-1 bg-green-600 hover:bg-green-700
-                              text-white rounded text-xs">
-                        Edit
-                    </a>
-
-                @endif
+    <a href="{{ route('aset.edit', $aset->id) }}"
+       class="px-2 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-xs shadow-sm">
+        Edit
+    </a>
+@endif
 
                 @if(auth()->user()->role == 'admin')
-
                     <button type="button"
                             onclick="openDeleteModal(
                                 '{{ $aset->id }}',
                                 '{{ addslashes($aset->nama_barang) }}',
                                 '{{ route('aset.destroy', $aset->id) }}'
                             )"
-                            class="px-2 py-1 bg-red-600 hover:bg-red-700
-                                   text-white rounded text-xs">
+                            class="px-2 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-xs shadow-sm">
                         Hapus
                     </button>
-
                 @endif
-
             @endif
-
         </div>
-
     </td>
 
 </tr>
@@ -410,8 +381,12 @@ function getIcon($jenis) {
 
 <tr>
     <td colspan="12"
-        class="text-center py-6 text-gray-500">
-        Belum ada data
+        class="text-center py-8 text-gray-500 bg-gray-50/50">
+        <div class="flex flex-col items-center justify-center">
+            <span class="text-4xl mb-2">📭</span>
+            <span class="font-medium text-lg">Belum ada data aset</span>
+            <span class="text-sm">Silakan tambah atau import data aset terlebih dahulu.</span>
+        </div>
     </td>
 </tr>
 
@@ -432,7 +407,7 @@ function getIcon($jenis) {
 </div>
 </div>
 
-{{-- MODAL HAPUS ASET (input Nomor SK) --}}
+{{-- MODAL HAPUS ASET --}}
 <div id="modalHapusAset"
      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 hidden">
 
@@ -460,9 +435,6 @@ function getIcon($jenis) {
                        class="w-full border border-gray-300 rounded-lg px-3 py-2
                               text-sm focus:outline-none focus:ring-2 focus:ring-red-400
                               focus:border-red-400 transition">
-                <p class="text-xs text-gray-400 mt-1">
-                    Nomor SK wajib diisi sebagai dasar penghapusan aset.
-                </p>
             </div>
 
             <div class="flex justify-end gap-2">
@@ -495,7 +467,6 @@ function getIcon($jenis) {
         document.getElementById('modalHapusAset').classList.add('hidden');
     }
 
-    // Tutup modal jika klik di luar konten
     document.getElementById('modalHapusAset').addEventListener('click', function (e) {
         if (e.target === this) closeDeleteModal();
     });

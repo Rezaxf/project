@@ -6,6 +6,7 @@ use App\Models\Aset;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithCustomCsvSettings;
+use Carbon\Carbon;
 
 class AsetImport implements ToModel, WithHeadingRow, WithCustomCsvSettings
 {
@@ -24,7 +25,7 @@ class AsetImport implements ToModel, WithHeadingRow, WithCustomCsvSettings
         $hargaRaw = str_replace('.', '', $hargaRaw);
         $hargaFinal = str_replace(',', '.', $hargaRaw);
 
-        // 🔥 DETEKSI SKU OTOMATIS (ANTI ERROR)
+        // ===== DETEKSI SKU OTOMATIS =====
         $sku = null;
         foreach ($row as $key => $value) {
             if (str_contains(strtolower($key), 'sku')) {
@@ -33,18 +34,55 @@ class AsetImport implements ToModel, WithHeadingRow, WithCustomCsvSettings
             }
         }
 
-        return new Aset([
-            'kode_barang'    => $row['kode_barang'] ?? null,
-            'nama_barang'    => $row['nama_barang'] ?? null,
-            'nup'            => isset($row['no_reg']) ? (int) $row['no_reg'] : 0,
-            'spesifikasi'    => $row['spesifikasi'] ?? null,
-            'merk_tipe'      => $row['merk_tipe'] ?? null,
-            'jumlah'         => isset($row['jumlah']) ? (int) $row['jumlah'] : 0,
-            'harga'          => (float) $hargaFinal,
-            'cara_perolehan' => $row['cara_perolehan'] ?? null,
+        // ===== KONVERSI TANGGAL PEROLEHAN =====
+        // Mendukung format: DD/MM/YYYY, DD-MM-YYYY, YYYY-MM-DD
+        $tanggal = null;
+        $rawDate = $row['tanggal_perolehan'] ?? null;
+        if (!empty($rawDate)) {
+            try {
+                $rawDate = str_replace(['/', '.'], '-', trim($rawDate));
+                // Cek apakah format DD-MM-YYYY
+                if (preg_match('/^(\d{2})-(\d{2})-(\d{4})$/', $rawDate, $m)) {
+                    $tanggal = Carbon::createFromFormat('d-m-Y', $rawDate)->format('Y-m-d');
+                } else {
+                    $tanggal = Carbon::parse($rawDate)->format('Y-m-d');
+                }
+            } catch (\Exception $e) {
+                $tanggal = null;
+            }
+        }
 
-            // 🔥 SKU FIX
-            'kode_sku'       => $sku,
+        // ===== NORMALISASI KONDISI =====
+        $kondisiValid = ['Baik', 'Rusak', 'Perbaikan'];
+        $kondisi = null;
+        $rawKondisi = $row['kondisi'] ?? null;
+        if (!empty($rawKondisi)) {
+            // Cari kondisi yang cocok (case-insensitive)
+            foreach ($kondisiValid as $k) {
+                if (strtolower(trim($rawKondisi)) === strtolower($k)) {
+                    $kondisi = $k;
+                    break;
+                }
+            }
+        }
+
+        return new Aset([
+            'kode_barang'       => $row['kode_barang'] ?? null,
+            'nama_barang'       => $row['nama_barang'] ?? null,
+            'kode_sku'          => $sku,
+            'nup'               => isset($row['nup']) ? (int) $row['nup'] : (isset($row['no_reg']) ? (int) $row['no_reg'] : 0),
+            'merk_tipe'         => $row['merk_tipe'] ?? null,
+            'jumlah'            => isset($row['jumlah']) ? (int) $row['jumlah'] : 1,
+            'harga'             => (float) $hargaFinal,
+            'spesifikasi'       => $row['spesifikasi'] ?? null,
+            'cara_perolehan'    => $row['cara_perolehan'] ?? null,
+            'tanggal_perolehan' => $tanggal,
+            'jenis_barang'      => $row['jenis_barang'] ?? null,
+            'kondisi'           => $kondisi,
+            'gedung'            => !empty($row['gedung']) ? $row['gedung'] : 'Gedung A10',
+            'lantai'            => $row['lantai'] ?? null,
+            'ruangan'           => $row['ruangan'] ?? null,
+            'pj_ruangan'        => $row['pj_ruangan'] ?? null,
         ]);
     }
 }

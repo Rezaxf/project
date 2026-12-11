@@ -15,7 +15,7 @@
 
                 {{-- Judul Halaman --}}
                 <div class="hidden md:block text-gray-700 font-semibold">
-                    Dashboard Manajemen Aset Kominfo
+                    
                 </div>
 
             </div>

@@ -170,22 +170,22 @@
 </table>
 
 <div class="section-title">
-    Ringkasan Aset Berdasarkan Kecamatan
+    Ringkasan Aset Berdasarkan Ruangan
 </div>
 
 <table class="data">
     <thead>
         <tr>
             <th style="width: 8%;">No</th>
-            <th>Kecamatan</th>
+            <th>Ruangan / Lokasi</th>
             <th style="width: 25%;">Jumlah Aset</th>
         </tr>
     </thead>
     <tbody>
-        @foreach($kecamatan as $index => $item)
+        @foreach($ruangan as $index => $item)
             <tr>
                 <td class="text-center">{{ $index + 1 }}</td>
-                <td>{{ $item->kecamatan ?: 'Belum Diisi' }}</td>
+                <td>{{ $item->ruangan ?: 'Belum Diisi' }}</td>
                 <td class="text-center">{{ number_format($item->jumlah) }}</td>
             </tr>
         @endforeach

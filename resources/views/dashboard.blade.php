@@ -2,7 +2,7 @@
 
 <x-slot name="header">
     <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
-        Dashboard Manajemen Aset Kominfo
+        Dashboard SIMANTIK
     </h2>
 </x-slot>
 
@@ -14,11 +14,11 @@
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
             <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-1">
-                Dashboard Aset
+                Dashboard SIMANTIK
             </div>
 
             <h2 class="text-2xl font-bold text-gray-800">
-                Ringkasan Manajemen Aset
+                Ringkasan Manajemen Aset Teknik Informatika
             </h2>
         </div>
 
@@ -105,7 +105,7 @@
 
 {{-- ================= NILAI ASET ================= --}}
 <div class="bg-white shadow-sm rounded-xl p-4 mb-6 border-l-4 border-green-600">
-    <div class="text-sm text-gray-500">Total Nilai Aset</div>
+    <div class="text-sm text-gray-500">Total Nilai Aset TI</div>
 
     <div class="text-lg font-bold text-gray-800">
         Rp {{ number_format($totalHarga, 0, ',', '.') }}
@@ -118,7 +118,7 @@
     {{-- JENIS BARANG --}}
     <div class="bg-white shadow-sm rounded-xl p-4 md:col-span-3">
         <h3 class="text-lg font-bold text-gray-700 mb-4">
-            Statistik Aset per Jenis Barang
+            Statistik Aset per Jenis Barang TI
         </h3>
 
         <div class="overflow-x-auto">
@@ -131,7 +131,7 @@
     {{-- KONDISI ASET --}}
     <div class="bg-white shadow-sm rounded-xl p-4">
         <h3 class="text-lg font-bold text-gray-700 mb-4">
-            Grafik Kondisi Aset
+            Grafik Kondisi Aset TI
         </h3>
 
         <div style="height: 300px;">
@@ -139,22 +139,22 @@
         </div>
     </div>
 
-    {{-- KECAMATAN --}}
+    {{-- RUANGAN / LOKASI --}}
     <div class="bg-white shadow-sm rounded-xl p-4 md:col-span-2">
         <div class="flex flex-col sm:flex-row sm:items-start
                     sm:justify-between gap-3 mb-4">
 
             <h3 class="text-lg font-bold text-gray-700">
-                Aset per Kecamatan
+                Aset per Ruangan / Lab
             </h3>
 
             <div class="bg-amber-50 border border-amber-200
                         rounded-lg px-4 py-2 sm:text-right">
                 <div class="text-xs text-gray-500">
-                    Kecamatan belum diisi
+                    Lokasi belum diisi
                 </div>
 
-                <div id="jumlahKecamatanKosong"
+                <div id="jumlahRuanganKosong"
                      class="text-xl font-bold text-amber-600">
                     0
                 </div>
@@ -162,26 +162,15 @@
         </div>
 
         <div style="height: 300px;">
-            <canvas id="chartKecamatan"></canvas>
+            <canvas id="chartRuangan"></canvas>
         </div>
 
-        <p id="pesanKecamatanKosong"
+        <p id="pesanRuanganKosong"
            class="hidden mt-3 text-sm text-gray-500 text-center">
-            Belum ada aset dengan data kecamatan.
+            Belum ada aset dengan data lokasi ruangan.
         </p>
     </div>
 
-</div>
-
-{{-- ================= MAP ================= --}}
-<div class="bg-white shadow-sm rounded-xl p-4">
-    <h3 class="text-lg font-bold text-gray-700 mb-4">
-        Statistik Aset per Kecamatan
-    </h3>
-
-    <div id="map-kecamatan"
-         class="w-full h-[350px] md:h-[650px]">
-    </div>
 </div>
 
 </div>
@@ -191,22 +180,36 @@
 <div id="importModal"
      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 px-4">
 
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
-        <div class="flex justify-between items-start mb-5">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6">
+        <div class="flex justify-between items-start mb-4">
             <div>
                 <h3 class="text-xl font-bold text-gray-800">
-                    Import Data Aset
+                    Import Data Aset SIMANTIK
                 </h3>
                 <p class="text-sm text-gray-500 mt-1">
-                    Upload file CSV untuk menambahkan data aset secara massal.
+                    Upload file CSV untuk menambahkan data aset TI secara massal.
                 </p>
             </div>
 
             <button type="button"
                     onclick="closeImportModal()"
                     class="text-gray-400 hover:text-gray-700 text-2xl leading-none">
-                ×
+                &times;
             </button>
+        </div>
+
+        {{-- PANDUAN FORMAT CSV --}}
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4 text-xs text-gray-600 leading-relaxed">
+            <div class="font-bold text-blue-700 mb-1">📋 Format Header CSV (pisahkan dengan titik koma <code>;</code>)</div>
+            <code class="block text-[10px] bg-white border border-blue-100 rounded p-2 overflow-x-auto whitespace-nowrap text-gray-700">
+                nama_barang;kode_barang;kode_sku;nup;merk_tipe;jumlah;harga;spesifikasi;cara_perolehan;tanggal_perolehan;jenis_barang;kondisi;gedung;lantai;ruangan;pj_ruangan
+            </code>
+            <ul class="mt-2 space-y-0.5 text-gray-500">
+                <li>&bull; <b>tanggal_perolehan</b>: format <code>DD/MM/YYYY</code> atau <code>YYYY-MM-DD</code></li>
+                <li>&bull; <b>kondisi</b>: isi <code>Baik</code>, <code>Rusak</code>, atau <code>Perbaikan</code></li>
+                <li>&bull; <b>jenis_barang</b>: contoh <code>Laptop</code>, <code>PC</code>, <code>Printer</code></li>
+                <li>&bull; <b>gedung</b>: kosongkan = otomatis <code>Gedung A10</code></li>
+            </ul>
         </div>
 
         <form action="{{ route('aset.import') }}"
@@ -217,7 +220,7 @@
 
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">
-                    File CSV
+                    File CSV Data Aset
                 </label>
 
                 <input type="file"
@@ -232,21 +235,24 @@
                        hover:file:bg-blue-100">
             </div>
 
-            <div class="text-xs text-gray-500 bg-gray-50 rounded-lg p-3 leading-relaxed">
-                Pastikan file menggunakan format CSV yang sesuai dengan template data aset.
-            </div>
+            <div class="flex justify-between items-center gap-3 pt-2">
+                <a href="{{ route('aset.template') }}"
+                   class="text-xs text-green-700 font-semibold underline hover:text-green-900">
+                    ⬇ Download Template CSV
+                </a>
 
-            <div class="flex justify-end gap-3 pt-2">
-                <button type="button"
-                        onclick="closeImportModal()"
-                        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-semibold text-sm">
-                    Batal
-                </button>
+                <div class="flex gap-3">
+                    <button type="button"
+                            onclick="closeImportModal()"
+                            class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-semibold text-sm">
+                        Batal
+                    </button>
 
-                <button type="submit"
-                        class="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition font-bold text-sm">
-                    Upload CSV
-                </button>
+                    <button type="submit"
+                            class="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition font-bold text-sm">
+                        Upload CSV
+                    </button>
+                </div>
             </div>
         </form>
     </div>
@@ -273,15 +279,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 label: 'Jumlah Aset',
                 data: Object.values(chartJenis),
                 backgroundColor: [
-                    '#3B82F6',
-                    '#10B981',
-                    '#F59E0B',
-                    '#EF4444',
-                    '#8B5CF6',
-                    '#14B8A6',
-                    '#F97316',
-                    '#6366F1',
-                    '#22C55E'
+                    '#3B82F6', '#10B981', '#F59E0B', '#EF4444',
+                    '#8B5CF6', '#14B8A6', '#F97316', '#6366F1', '#22C55E'
                 ],
                 borderRadius: 8
             }]
@@ -336,57 +335,56 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Grafik Kecamatan
+    | Grafik Ruangan (Menggantikan Kecamatan)
     |--------------------------------------------------------------------------
     */
-    const kecamatanChartRaw = @json($chartKecamatan);
+    const ruanganChartRaw = @json($chartRuangan);
 
     let jumlahBelumDiisi = 0;
-    const kecamatanValid = [];
+    const ruanganValid = [];
 
-    Object.entries(kecamatanChartRaw).forEach(function ([nama, jumlah]) {
-        const namaKecamatan = String(nama ?? '').trim();
-        const namaKecamatanKecil = namaKecamatan.toLowerCase();
+    Object.entries(ruanganChartRaw).forEach(function ([nama, jumlah]) {
+        const namaRuangan = String(nama ?? '').trim();
+        const namaRuanganKecil = namaRuangan.toLowerCase();
         const jumlahAset = Number(jumlah) || 0;
 
-        const kecamatanKosong =
-            namaKecamatan === '' ||
-            namaKecamatanKecil === 'null' ||
-            namaKecamatanKecil === 'undefined' ||
-            namaKecamatanKecil === 'belum diisi';
+        const ruanganKosong =
+            namaRuangan === '' ||
+            namaRuanganKecil === 'null' ||
+            namaRuanganKecil === 'undefined' ||
+            namaRuanganKecil === 'belum diisi';
 
-        if (kecamatanKosong) {
+        if (ruanganKosong) {
             jumlahBelumDiisi += jumlahAset;
         } else {
-            kecamatanValid.push({
-                nama: namaKecamatan,
+            ruanganValid.push({
+                nama: namaRuangan,
                 jumlah: jumlahAset
             });
         }
     });
 
-    kecamatanValid.sort(function (a, b) {
+    ruanganValid.sort(function (a, b) {
         return b.jumlah - a.jumlah;
     });
 
-    document.getElementById('jumlahKecamatanKosong').textContent =
+    document.getElementById('jumlahRuanganKosong').textContent =
         jumlahBelumDiisi.toLocaleString('id-ID');
 
-    if (kecamatanValid.length === 0) {
-        document.getElementById('chartKecamatan').classList.add('hidden');
-        document.getElementById('pesanKecamatanKosong')
-            .classList.remove('hidden');
+    if (ruanganValid.length === 0) {
+        document.getElementById('chartRuangan').classList.add('hidden');
+        document.getElementById('pesanRuanganKosong').classList.remove('hidden');
     } else {
-        new Chart(document.getElementById('chartKecamatan'), {
+        new Chart(document.getElementById('chartRuangan'), {
             type: 'bar',
             plugins: [ChartDataLabels],
             data: {
-                labels: kecamatanValid.map(function (item) {
+                labels: ruanganValid.map(function (item) {
                     return item.nama;
                 }),
                 datasets: [{
                     label: 'Jumlah Aset',
-                    data: kecamatanValid.map(function (item) {
+                    data: ruanganValid.map(function (item) {
                         return item.jumlah;
                     }),
                     backgroundColor: '#3B82F6',
@@ -412,8 +410,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         callbacks: {
                             label: function (context) {
                                 return 'Jumlah aset: ' +
-                                    Number(context.raw)
-                                        .toLocaleString('id-ID');
+                                    Number(context.raw).toLocaleString('id-ID');
                             }
                         }
                     },
@@ -425,8 +422,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             weight: 'bold'
                         },
                         formatter: function (value) {
-                            return Number(value)
-                                .toLocaleString('id-ID');
+                            return Number(value).toLocaleString('id-ID');
                         }
                     }
                 },
@@ -450,89 +446,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
-});
-</script>
-
-{{-- ================= HIGHCHARTS MAP ================= --}}
-<script src="https://code.highcharts.com/maps/highmaps.js"></script>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const dataAset = @json($asetPerKecamatan);
-
-    fetch('{{ asset('geojson/kecamatan.geojson') }}')
-        .then(function (response) {
-            if (!response.ok) {
-                throw new Error('File GeoJSON tidak dapat dibaca.');
-            }
-
-            return response.json();
-        })
-        .then(function (geojson) {
-            const data = dataAset
-                .filter(function (item) {
-                    return item.kecamatan &&
-                        String(item.kecamatan).trim() !== '';
-                })
-                .map(function (item) {
-                    return {
-                        kecamatan: String(item.kecamatan).trim(),
-                        value: Number(item.jumlah) || 0
-                    };
-                });
-
-            Highcharts.mapChart('map-kecamatan', {
-                chart: {
-                    map: geojson
-                },
-
-                title: {
-                    text: 'Jumlah Aset per Kecamatan'
-                },
-
-                subtitle: {
-                    text: 'Kabupaten Wonogiri'
-                },
-
-                colorAxis: {
-                    min: 0,
-                    minColor: '#E6EFFF',
-                    maxColor: '#0033CC'
-                },
-
-                tooltip: {
-                    pointFormat:
-                        '{point.properties.kecamatan}<br>' +
-                        'Jumlah aset: <b>{point.value}</b>'
-                },
-
-                series: [{
-                    data: data,
-                    name: 'Jumlah Aset',
-                    joinBy: ['kecamatan', 'kecamatan'],
-                    nullColor: '#F3F4F6',
-                    borderColor: '#FFFFFF',
-                    borderWidth: 1,
-                    dataLabels: {
-                        enabled: true,
-                        format: '{point.properties.kecamatan}',
-                        style: {
-                            fontSize: '10px',
-                            textOutline: 'none'
-                        }
-                    }
-                }]
-            });
-        })
-        .catch(function (error) {
-            console.error('Gagal menampilkan peta:', error);
-
-            document.getElementById('map-kecamatan').innerHTML =
-                '<div class="flex items-center justify-center h-full ' +
-                'text-sm text-red-600">' +
-                'Peta kecamatan gagal dimuat.' +
-                '</div>';
-        });
 });
 </script>
 
