@@ -28,16 +28,21 @@ class AsetController extends Controller
             $query->onlyTrashed();
         }
 
-        if ($request->search) {
-            $search = trim($request->search);
+        $search = trim((string) $request->input('search', ''));
 
-            $query->where(function ($q) use ($search) {
-                $q->whereRaw("nama_barang ILIKE ?", ["%{$search}%"])
-                    ->orWhereRaw("kode_barang ILIKE ?", ["%{$search}%"])
-                    ->orWhereRaw("merk_tipe ILIKE ?", ["%{$search}%"])
-                    ->orWhereRaw("nup::text ILIKE ?", ["%{$search}%"])
-                    ->orWhereRaw("COALESCE(kode_sku,'') ILIKE ?", ["%{$search}%"])
-                    ->orWhereRaw("COALESCE(jenis_barang,'') ILIKE ?", ["%{$search}%"]);
+        if ($search !== '') {
+            $like = '%' . $search . '%';
+            $driver = $query->getConnection()->getDriverName();
+            $operator = $driver === 'pgsql' ? 'ILIKE' : 'LIKE';
+            $nupExpr = $driver === 'pgsql' ? 'nup::text' : 'CAST(nup AS CHAR)';
+
+            $query->where(function ($q) use ($like, $operator, $nupExpr) {
+                $q->where('nama_barang', $operator, $like)
+                    ->orWhere('kode_barang', $operator, $like)
+                    ->orWhere('merk_tipe', $operator, $like)
+                    ->orWhereRaw("{$nupExpr} {$operator} ?", [$like])
+                    ->orWhereRaw("COALESCE(kode_sku, '') {$operator} ?", [$like])
+                    ->orWhereRaw("COALESCE(jenis_barang, '') {$operator} ?", [$like]);
             });
         }
 
@@ -388,11 +393,11 @@ class AsetController extends Controller
             }
 
             if (count($row) < 16) {
-                continue; 
+                continue;
             }
 
             // Bersihkan spasi dan tanda kutip ganda
-            $row = array_map(function($val) {
+            $row = array_map(function ($val) {
                 return trim($val, " \t\n\r\0\x0B\"");
             }, $row);
 
@@ -411,8 +416,8 @@ class AsetController extends Controller
                 'kode_sku'          => $row[2] ?? null,
                 'nup'               => $row[3] ?? null,
                 'merk_tipe'         => $row[4] ?? null,
-                'jumlah'            => is_numeric($row[5]) ? (int)$row[5] : 1,
-                'harga'             => is_numeric($row[6]) ? (float)$row[6] : 0,
+                'jumlah'            => is_numeric($row[5]) ? (int) $row[5] : 1,
+                'harga'             => is_numeric($row[6]) ? (float) $row[6] : 0,
                 'spesifikasi'       => $row[7] ?? null,
                 'cara_perolehan'    => $row[8] ?? null,
                 'tanggal_perolehan' => $tanggal,
@@ -437,6 +442,7 @@ class AsetController extends Controller
         return redirect()->route('aset.index')
             ->with('success', "Berhasil mengimpor $successCount data aset baru secara lengkap!");
     }
+
     /**
      * ================= PRINT PDF DETAIL PER 100 =================
      */

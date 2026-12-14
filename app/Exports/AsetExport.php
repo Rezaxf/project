@@ -3,14 +3,15 @@
 namespace App\Exports;
 
 use App\Models\Aset;
-use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Concerns\WithMapping;
 
-class AsetExport implements FromCollection, WithHeadings
+class AsetExport implements FromQuery, WithHeadings, WithMapping
 {
-    public function collection()
+    public function query()
     {
-        return Aset::select(
+        return Aset::query()->select([
             'nama_barang',
             'kode_barang',
             'kode_sku',
@@ -19,10 +20,11 @@ class AsetExport implements FromCollection, WithHeadings
             'jumlah',
             'harga',
             'tanggal_perolehan',
-            'kecamatan',
-            'desa',
-            'kondisi'
-        )->get();
+            'gedung',
+            'lantai',
+            'ruangan',
+            'kondisi',
+        ]);
     }
 
     public function headings(): array
@@ -30,15 +32,34 @@ class AsetExport implements FromCollection, WithHeadings
         return [
             'Nama Barang',
             'Kode Barang',
-            'SKU',
+            'Kode SKU',
             'Jenis Barang',
-            'Merk/Tipe',
+            'Merk / Tipe',
             'Jumlah',
             'Harga',
             'Tanggal Perolehan',
-            'Kecamatan',
-            'Desa',
-            'Kondisi'
+            'Gedung',
+            'Lantai',
+            'Ruangan',
+            'Kondisi',
+        ];
+    }
+
+    public function map($aset): array
+    {
+        return [
+            $aset->nama_barang,
+            $aset->kode_barang,
+            $aset->kode_sku,
+            $aset->jenis_barang,
+            $aset->merk_tipe,
+            $aset->jumlah,
+            $aset->harga,
+            $aset->tanggal_perolehan,
+            $aset->gedung,
+            $aset->lantai,
+            $aset->ruangan,
+            $aset->kondisi,
         ];
     }
 }

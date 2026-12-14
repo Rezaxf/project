@@ -11,7 +11,7 @@
 
 <div class="bg-white shadow-sm rounded-xl p-6">
 
-<div class="flex items-center justify-between mb-6">
+<div class="flex items-center justify-between mb-2">
     <h3 class="text-xl font-bold text-gray-800">
         Tambah Data Aset
     </h3>
@@ -21,6 +21,10 @@
         Kembali
     </a>
 </div>
+
+<p class="text-xs text-gray-500 mb-6">
+    Kolom bertanda <span class="text-red-500 font-semibold">*</span> wajib diisi.
+</p>
 
 {{-- ERROR VALIDATION --}}
 @if ($errors->any())
@@ -43,7 +47,7 @@
     {{-- NAMA BARANG --}}
     <div>
         <label class="block text-sm font-medium text-gray-700 mb-1">
-            Nama Barang
+            Nama Barang <span class="text-red-500">*</span>
         </label>
         <input type="text"
                name="nama_barang"
@@ -56,7 +60,7 @@
         {{-- KODE BARANG --}}
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
-                Kode Barang
+                Kode Barang <span class="text-red-500">*</span>
             </label>
             <input type="text"
                    name="kode_barang"
@@ -112,7 +116,7 @@
         {{-- HARGA --}}
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
-                Harga
+                Harga <span class="text-red-500">*</span>
             </label>
             <input type="number"
                    name="harga"
@@ -197,7 +201,7 @@
             {{-- GEDUNG --}}
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">
-                    Gedung
+                    Gedung <span class="text-red-500">*</span>
                 </label>
                 <input type="text"
                        name="gedung"
@@ -209,7 +213,7 @@
             {{-- LANTAI --}}
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">
-                    Lantai
+                    Lantai <span class="text-red-500">*</span>
                 </label>
                 <select name="lantai" class="w-full border rounded-lg px-4 py-2" required>
                     <option value="">-- Pilih Lantai --</option>
@@ -222,7 +226,7 @@
             {{-- RUANGAN --}}
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">
-                    Ruangan / Lab
+                    Ruangan / Lab <span class="text-red-500">*</span>
                 </label>
                 <input type="text"
                        name="ruangan"

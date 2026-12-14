@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Aset;
 use App\Models\RiwayatAset;
-use App\Models\MasterKecamatan;
-use App\Models\MasterDesa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -113,8 +111,10 @@ class AsetApiController extends Controller
             'harga' => 'nullable|numeric',
             'cara_perolehan' => 'nullable|string|max:255',
             'jenis_barang' => 'nullable|string|max:255',
-            'kecamatan' => 'nullable|string|max:255',
-            'desa' => 'nullable|string|max:255',
+            'gedung' => 'nullable|string|max:255',
+            'lantai' => 'nullable|string|max:255',
+            'ruangan' => 'nullable|string|max:255',
+            'pj_ruangan' => 'nullable|string|max:255',
             'kondisi' => 'nullable|string|in:Baik,Perbaikan,Rusak',
             'latitude' => 'nullable|numeric',
             'longitude' => 'nullable|numeric',
@@ -185,8 +185,10 @@ class AsetApiController extends Controller
                     'harga' => $aset->harga,
                     'cara_perolehan' => $aset->cara_perolehan,
                     'jenis_barang' => $aset->jenis_barang,
-                    'kecamatan' => $aset->kecamatan,
-                    'desa' => $aset->desa,
+                    'gedung' => $aset->gedung,
+                    'lantai' => $aset->lantai,
+                    'ruangan' => $aset->ruangan,
+                    'pj_ruangan' => $aset->pj_ruangan,
                     'kondisi' => $aset->kondisi,
                     'latitude' => (float) $aset->latitude,
                     'longitude' => (float) $aset->longitude,
@@ -209,50 +211,6 @@ class AsetApiController extends Controller
         ]);
     }
 
-    public function kecamatanOptions()
-{
-    $kecamatans = MasterKecamatan::orderBy('nama')
-        ->pluck('nama')
-        ->values();
-
-    return response()->json([
-        'success' => true,
-        'message' => 'Data kecamatan berhasil diambil',
-        'data' => $kecamatans,
-    ]);
-}
-
-public function desaByKecamatan(Request $request)
-{
-    $request->validate([
-        'kecamatan' => 'required|string',
-    ]);
-
-    $namaKecamatan = trim($request->kecamatan);
-
-    $kecamatan = MasterKecamatan::whereRaw('LOWER(nama) = ?', [
-        strtolower($namaKecamatan)
-    ])->first();
-
-    if (!$kecamatan) {
-        return response()->json([
-            'success' => false,
-            'message' => 'Kecamatan tidak ditemukan',
-            'data' => [],
-        ], 404);
-    }
-
-    $desas = MasterDesa::where('kode_kecamatan', $kecamatan->kode)
-        ->orderBy('nama')
-        ->pluck('nama')
-        ->values();
-
-    return response()->json([
-        'success' => true,
-        'message' => 'Data desa berhasil diambil',
-        'data' => $desas,
-    ]);
-}
     private function haversineDistance($lat1, $lon1, $lat2, $lon2)
     {
         $earthRadius = 6371;

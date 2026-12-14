@@ -100,7 +100,7 @@
 <body>
 
 <div class="header">
-    <h2>Dinas Kominfo Kabupaten Wonogiri</h2>
+    <h2>SIMANTIK</h2>
     <h3>Laporan Ringkasan Data Aset</h3>
 
     <div class="tanggal">
@@ -196,7 +196,7 @@
     <tr>
         <td></td>
         <td>
-            Wonogiri, {{ now()->timezone('Asia/Jakarta')->format('d-m-Y') }}<br>
+            Tanggal: {{ now()->timezone('Asia/Jakarta')->format('d-m-Y') }}<br>
             Mengetahui,
             <div class="space"></div>
             <strong>________________________</strong>

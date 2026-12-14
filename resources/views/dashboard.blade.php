@@ -27,11 +27,13 @@
                 {{ now()->translatedFormat('d F Y') }}
             </div>
 
-            <button type="button"
-                    onclick="openImportModal()"
-                    class="px-5 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700 transition font-bold text-sm shadow">
-                Import CSV
-            </button>
+            @if(in_array(auth()->user()->role, ['admin', 'staff']))
+                <button type="button"
+                        onclick="openImportModal()"
+                        class="px-5 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700 transition font-bold text-sm shadow">
+                    Import CSV
+                </button>
+            @endif
         </div>
     </div>
 </div>
@@ -176,6 +178,7 @@
 </div>
 </div>
 
+@if(in_array(auth()->user()->role, ['admin', 'staff']))
 {{-- ================= MODAL IMPORT CSV ================= --}}
 <div id="importModal"
      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 px-4">
@@ -257,6 +260,7 @@
         </form>
     </div>
 </div>
+@endif
 
 {{-- ================= CHART JS ================= --}}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -449,6 +453,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+@if(in_array(auth()->user()->role, ['admin', 'staff']))
 {{-- ================= MODAL SCRIPT ================= --}}
 <script>
 function openImportModal() {
@@ -463,5 +468,6 @@ function closeImportModal() {
     modal.classList.remove('flex');
 }
 </script>
+@endif
 
 </x-admin-layout>

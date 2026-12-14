@@ -1,14 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AsetController;
 use App\Http\Controllers\RiwayatAsetController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UserController;
 use App\Models\Aset;
-use App\Models\MasterKecamatan;
-use App\Models\MasterDesa;
 use App\Imports\AsetImport;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -44,8 +44,18 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
     Route::get('/scan-qr', function () {
-    return view('scan-qr');
+        return view('scan-qr');
     })->name('scan-qr');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Manajemen User & Role (Khusus Admin)
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/users', [UserController::class, 'index'])
+        ->name('users.index');
+    Route::patch('/users/{user}/role', [UserController::class, 'updateRole'])
+        ->name('users.update-role');
 
     /*
     |--------------------------------------------------------------------------
@@ -88,7 +98,7 @@ Route::middleware(['auth'])->group(function () {
         ->name('aset.print');
 
     Route::get('/laporan/print-ringkasan', [AsetController::class, 'printRingkasan'])
-    ->name('laporan.print.ringkasan');
+        ->name('laporan.print.ringkasan');
 
     /*
     |--------------------------------------------------------------------------
@@ -127,46 +137,6 @@ Route::middleware(['auth'])->group(function () {
         ));
 
     })->name('laporan');
-
-    /*
-    |--------------------------------------------------------------------------
-    | API Aset Per Kecamatan
-    |--------------------------------------------------------------------------
-    */
-    Route::get('/aset-by-kecamatan/{kecamatan}', function ($kecamatan) {
-
-        return Aset::where('kecamatan', $kecamatan)
-            ->select('id', 'nama_barang', 'kondisi', 'harga')
-            ->get();
-
-    })->name('aset.by.kecamatan');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Dependent Dropdown Desa By Kecamatan
-    |--------------------------------------------------------------------------
-    */
-    Route::get('/desa-by-kecamatan', function (Request $request) {
-
-        $request->validate([
-            'kecamatan' => 'required|string',
-        ]);
-
-        $kecamatan = MasterKecamatan::where('nama', $request->kecamatan)
-            ->where('kode_kabupatenkota', '3312')
-            ->first();
-
-        if (!$kecamatan) {
-            return response()->json([]);
-        }
-
-        $desas = MasterDesa::where('kode_kecamatan', $kecamatan->kode)
-            ->orderBy('nama')
-            ->pluck('nama');
-
-        return response()->json($desas);
-
-    })->name('desa.by.kecamatan');
 
     /*
     |--------------------------------------------------------------------------
@@ -216,6 +186,9 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
     Route::post('/import-aset', function (Request $request) {
+        if (!in_array(Auth::user()->role, ['admin', 'staff'])) {
+            abort(403);
+        }
 
         $request->validate([
             'file' => 'required|file|mimes:csv,txt|max:2048',
@@ -234,6 +207,10 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
     Route::get('/template-aset-csv', function () {
+        if (!in_array(Auth::user()->role, ['admin', 'staff'])) {
+            abort(403);
+        }
+
         $headers = [
             'Content-Type'        => 'text/csv; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="template_import_aset.csv"',

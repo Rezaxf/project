@@ -69,6 +69,16 @@
                         Laporan
                     </a>
 
+                    @if(auth()->user()?->role === 'admin')
+                        <a href="{{ route('users.index') }}"
+                           class="h-16 flex items-center border-b-2 transition
+                           {{ request()->is('users*') 
+                                ? 'border-white text-white' 
+                                : 'border-transparent text-blue-100 hover:text-white hover:border-blue-300' }}">
+                            Kelola User
+                        </a>
+                    @endif
+
                 </nav>
 
             </div>
@@ -195,8 +205,8 @@
                 <p class="text-sm font-semibold">
                     {{ Auth::user()->name ?? 'User' }}
                 </p>
-                <p class="text-xs text-blue-200">
-                    Pengguna Sistem
+                <p class="text-xs text-blue-200 capitalize">
+                    {{ Auth::user()->role ?? 'Pengguna Sistem' }}
                 </p>
             </div>
         </div>
@@ -234,6 +244,16 @@
                     : 'hover:bg-blue-800 text-blue-100' }}">
                 📄 Laporan
             </a>
+
+            @if(auth()->user()?->role === 'admin')
+                <a href="{{ route('users.index') }}"
+                   class="block px-4 py-2 rounded-lg
+                   {{ request()->is('users*') 
+                        ? 'bg-white text-blue-800' 
+                        : 'hover:bg-blue-800 text-blue-100' }}">
+                    👥 Kelola User
+                </a>
+            @endif
 
         </nav>
 

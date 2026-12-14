@@ -34,6 +34,3 @@ Route::put('/aset/{id}/mobile-update', [AsetApiController::class, 'mobileUpdate'
 Route::get('/aset/terdekat', [AsetApiController::class, 'nearby']);
 
 Route::get('/lokasi-options', [AsetApiController::class, 'lokasiOptions']);
-
-Route::get('/kecamatan-options', [AsetApiController::class, 'kecamatanOptions']);
-Route::get('/desa-by-kecamatan', [AsetApiController::class, 'desaByKecamatan']);

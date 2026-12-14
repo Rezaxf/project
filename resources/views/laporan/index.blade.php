@@ -71,8 +71,8 @@
             <th class="p-3 text-left">Merk</th>
             <th class="p-3 text-center">Jumlah</th>
             <th class="p-3 text-left">Harga</th>
-            <th class="p-3 text-left">Kecamatan</th>
-            <th class="p-3 text-left">Desa</th>
+            <th class="p-3 text-left">Gedung</th>
+            <th class="p-3 text-left">Ruangan</th>
             <th class="p-3 text-center">Kondisi</th>
         </tr>
     </thead>
@@ -107,11 +107,11 @@
             </td>
 
             <td class="p-3">
-                {{ $aset->kecamatan ?: '-' }}
+                {{ $aset->gedung ?: '-' }}
             </td>
 
             <td class="p-3">
-                {{ $aset->desa ?: '-' }}
+                {{ $aset->ruangan ?: '-' }}
             </td>
 
             <td class="p-3 text-center">

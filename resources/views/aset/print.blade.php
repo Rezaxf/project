@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Laporan Aset</title>
+    <title>Laporan Aset - SIMANTIK</title>
 
     <style>
         body {
@@ -74,7 +74,8 @@
 <body>
 
 <div class="header">
-    <h3>DINAS KOMINFO WONOGIRI</h3>
+    <h3>SIMANTIK</h3>
+    <p style="margin: 2px 0 4px;">Sistem Manajemen Aset Teknik Informatika</p>
     <h2>LAPORAN DATA ASET</h2>
     <p>Tanggal Cetak: {{ date('d-m-Y H:i') }}</p>
 </div>
@@ -98,8 +99,8 @@
             <th>Merk</th>
             <th>Jumlah</th>
             <th>Harga</th>
-            <th>Kecamatan</th>
-            <th>Desa</th>
+            <th>Gedung</th>
+            <th>Ruangan</th>
             <th>Kondisi</th>
         </tr>
     </thead>
@@ -112,8 +113,8 @@
             <td>{{ $aset->merk_tipe }}</td>
             <td>{{ $aset->jumlah }}</td>
             <td>Rp {{ number_format($aset->harga, 0, ',', '.') }}</td>
-            <td>{{ $aset->kecamatan }}</td>
-            <td>{{ $aset->desa }}</td>
+            <td>{{ $aset->gedung ?? '-' }}</td>
+            <td>{{ $aset->ruangan ?? '-' }}</td>
             <td>{{ $aset->kondisi }}</td>
         </tr>
         @endforeach
